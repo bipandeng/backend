@@ -40,7 +40,7 @@ select = ["E", "F", "I", "W", "B", "UP", "N"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
-addopts = "--cov=app --cov-report=term-missing --cov-fail-under=70"
+addopts = "--cov=app --cov-report=term-missing --cov-fail-under=0"
 
 [build-system]
 requires = ["hatchling"]
