@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# 环境
+.env
+.env.local
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+
+# 日志
+*.log
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# 临时
+tmp/
