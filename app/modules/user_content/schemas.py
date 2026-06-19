@@ -203,8 +203,34 @@ class UserCharacterResponse(UserCharacterBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
+    traits: list[str]
+    topics: list[str]
     created_at: datetime
     updated_at: datetime
+
+    @model_validator(mode="before")
+    @classmethod
+    def _adapt_orm_to_response(cls, data):
+        """将 ORM 模型的 _json 字段 -> 响应字段, UUID -> str id。"""
+        if hasattr(data, "traits_json"):
+            return {
+                "id": str(data.id),
+                "name": data.name,
+                "subtitle": data.subtitle,
+                "avatar_emoji": data.avatar_emoji,
+                "avatar_color": data.avatar_color,
+                "origin": data.origin,
+                "accent": data.accent,
+                "difficulty": data.difficulty,
+                "traits": data.traits_json,
+                "topics": data.topics_json,
+                "bio": data.bio,
+                "greeting": data.greeting,
+                "system_prompt": data.system_prompt,
+                "created_at": data.created_at,
+                "updated_at": data.updated_at,
+            }
+        return data
 
     @field_serializer("created_at", "updated_at")
     def _serialize_dt(self, dt: datetime) -> str:
