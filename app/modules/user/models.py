@@ -39,6 +39,10 @@ class User(SQLModel, table=True):
         back_populates="user",
         sa_relationship_kwargs={"cascade": "all, delete-orphan"},
     )
+    learned_words: list["LearnedWord"] = Relationship(
+        back_populates="user",
+        sa_relationship_kwargs={"cascade": "all, delete-orphan"},
+    )
     # Phase 3: 收藏和下载关系
     favorite_characters: list["UserFavoriteCharacter"] = Relationship(
         back_populates="user",
@@ -67,3 +71,18 @@ class RefreshToken(SQLModel, table=True):
     created_at: datetime = Field(default_factory=now_naive)
 
     user: Optional[User] = Relationship(back_populates="refresh_tokens")
+
+
+class LearnedWord(SQLModel, table=True):
+    """生词本:用户查过的单词。"""
+
+    __tablename__ = "learned_words"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    user_id: UUID = Field(foreign_key="users.id", index=True)
+    word: str = Field(max_length=100)
+    translation: Optional[str] = Field(default=None, max_length=200)
+    mastery_level: int = Field(default=0, ge=0, le=100)
+    learned_at: datetime = Field(default_factory=now_naive)
+
+    user: Optional[User] = Relationship(back_populates="learned_words")

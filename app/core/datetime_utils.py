@@ -42,6 +42,6 @@ def datetime_to_utc_iso(dt: datetime) -> str:
     """
     # 假设 dt 是 UTC+8,转 UTC 等于减 8 小时
     from datetime import timedelta
+
     utc_dt = dt - timedelta(hours=8)
     return utc_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-

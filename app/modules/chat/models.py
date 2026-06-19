@@ -18,9 +18,7 @@ class Conversation(SQLModel, table=True):
     user_id: UUID = Field(foreign_key="users.id", index=True)
     scene_id: UUID = Field(index=True)
     character_id: UUID
-    character_ids: list[UUID] = Field(
-        default_factory=list, sa_type=JSON, nullable=False
-    )
+    character_ids: list[UUID] = Field(default_factory=list, sa_type=JSON, nullable=False)
     participant_count: int = Field(default=1)
     mode: str = Field(default="1on1", max_length=20)
 
@@ -49,9 +47,7 @@ class ConversationParticipant(SQLModel, table=True):
 
     __tablename__ = "conversation_participants"
 
-    conversation_id: UUID = Field(
-        foreign_key="conversations.id", primary_key=True
-    )
+    conversation_id: UUID = Field(foreign_key="conversations.id", primary_key=True)
     character_id: UUID = Field(primary_key=True)
     speaking_priority: int = Field(default=0)
     is_active: bool = Field(default=True)

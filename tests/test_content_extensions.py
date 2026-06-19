@@ -9,6 +9,7 @@ from app.core.security import create_access_token
 @pytest.fixture
 def auth_client(client: TestClient):
     import uuid
+
     user_id = uuid.uuid4()
     token = create_access_token(user_id)
     client.headers["Authorization"] = f"Bearer {token}"

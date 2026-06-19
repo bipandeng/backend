@@ -40,6 +40,7 @@ async def current_user_id(
 
 # ===== Scenes =====
 
+
 @router.get("/scenes", response_model=SceneListResponse)
 async def list_scenes(
     user_id: Annotated[UUID, Depends(current_user_id)],
@@ -48,9 +49,7 @@ async def list_scenes(
     """列出当前用户创建的所有场景。"""
     svc = UserSceneService(session)
     scenes = await svc.list_scenes(user_id)
-    return SceneListResponse(
-        scenes=[UserSceneResponse.model_validate(s) for s in scenes]
-    )
+    return SceneListResponse(scenes=[UserSceneResponse.model_validate(s) for s in scenes])
 
 
 @router.post("/scenes", response_model=UserSceneResponse, status_code=status.HTTP_201_CREATED)
@@ -92,6 +91,7 @@ async def delete_scene(
 
 # ===== Characters =====
 
+
 @router.get("/characters", response_model=CharacterListResponse)
 async def list_characters(
     user_id: Annotated[UUID, Depends(current_user_id)],
@@ -117,7 +117,9 @@ async def get_character(
     return UserCharacterResponse.model_validate(char)
 
 
-@router.post("/characters", response_model=UserCharacterResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/characters", response_model=UserCharacterResponse, status_code=status.HTTP_201_CREATED
+)
 async def create_character(
     payload: UserCharacterCreate,
     user_id: Annotated[UUID, Depends(current_user_id)],

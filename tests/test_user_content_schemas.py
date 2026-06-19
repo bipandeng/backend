@@ -11,6 +11,7 @@ from app.modules.user_content.schemas import (
 
 # ===== Scene =====
 
+
 def test_scene_create_valid():
     s = UserSceneCreate(title="周末晨跑", summary="和跑友约跑步", objectives=["打招呼"])
     assert s.title == "周末晨跑"
@@ -27,6 +28,7 @@ def test_scene_create_objectives_item_too_long():
 
 
 # ===== Character =====
+
 
 def test_character_create_valid():
     c = UserCharacterCreate(

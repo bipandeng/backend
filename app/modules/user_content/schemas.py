@@ -4,7 +4,14 @@ import re
 from datetime import datetime
 from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_serializer,
+    field_validator,
+    model_validator,
+)
 
 from app.core.datetime_utils import datetime_to_utc_iso
 
@@ -15,9 +22,18 @@ DIFFICULTY_LEVELS = ["beginner", "intermediate", "advanced", "native"]
 AVATAR_COLORS = ["terracotta", "olive", "stone"]
 
 CHARACTER_TRAITS = [
-    "patient", "humorous", "formal", "casual",
-    "academic", "encouraging", "direct", "warm",
-    "strict", "creative", "calm", "energetic",
+    "patient",
+    "humorous",
+    "formal",
+    "casual",
+    "academic",
+    "encouraging",
+    "direct",
+    "warm",
+    "strict",
+    "creative",
+    "calm",
+    "energetic",
 ]
 
 FORBIDDEN_PROMPT_KEYWORDS = [
@@ -40,15 +56,25 @@ _EMOJI_RE = re.compile(r"^[\U0001F300-\U0001FAFF\U00002600-\U000027BF]$")
 
 # Type aliases for trait/color literals
 TraitLiteral = Literal[
-    "patient", "humorous", "formal", "casual",
-    "academic", "encouraging", "direct", "warm",
-    "strict", "creative", "calm", "energetic",
+    "patient",
+    "humorous",
+    "formal",
+    "casual",
+    "academic",
+    "encouraging",
+    "direct",
+    "warm",
+    "strict",
+    "creative",
+    "calm",
+    "energetic",
 ]
 ColorLiteral = Literal["terracotta", "olive", "stone"]
 DifficultyLiteral = Literal["beginner", "intermediate", "advanced", "native"]
 
 
 # ===== Scene =====
+
 
 class UserSceneBase(BaseModel):
     title: str = Field(min_length=1, max_length=60)
@@ -108,6 +134,7 @@ class SceneListResponse(BaseModel):
 
 
 # ===== Character =====
+
 
 class UserCharacterBase(BaseModel):
     name: str = Field(min_length=1, max_length=100)

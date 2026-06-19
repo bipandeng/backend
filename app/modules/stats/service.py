@@ -91,15 +91,19 @@ class StatsService:
         for i in range(days):
             day_start = now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=i)
             day_end = day_start + timedelta(days=1)
-            conversations = await self.repo.count_conversations_in_range(user_id, day_start, day_end)
+            conversations = await self.repo.count_conversations_in_range(
+                user_id, day_start, day_end
+            )
             minutes = await self.repo.sum_duration_minutes_in_range(user_id, day_start, day_end)
-            items.append({
-                "date": day_start.date().isoformat(),
-                "conversations": conversations,
-                "minutes": minutes,
-                "_start": day_start,
-                "_end": day_end,
-            })
+            items.append(
+                {
+                    "date": day_start.date().isoformat(),
+                    "conversations": conversations,
+                    "minutes": minutes,
+                    "_start": day_start,
+                    "_end": day_end,
+                }
+            )
         items.reverse()
         return {"days": items}
 

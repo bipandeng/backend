@@ -55,6 +55,4 @@ class UserLearnedWord(SQLModel, table=True):
     mastery_level: int = Field(default=0, ge=0, le=100)
     first_seen_at: datetime = Field(default_factory=now_naive)
 
-    __table_args__ = (
-        UniqueConstraint("user_id", "word", name="uq_user_learned_word"),
-    )
+    __table_args__ = (UniqueConstraint("user_id", "word", name="uq_user_learned_word"),)

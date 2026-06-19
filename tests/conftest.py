@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 from sqlmodel import SQLModel
 
+
 # 使用临时 SQLite 数据库
 @pytest.fixture(scope="session", autouse=True)
 def setup_test_db():
@@ -39,9 +40,7 @@ async def db_session() -> AsyncIterator[AsyncSession]:
     async with test_engine.begin() as conn:
         await conn.run_sync(SQLModel.metadata.create_all)
 
-    test_session_factory = sessionmaker(
-        test_engine, class_=AsyncSession, expire_on_commit=False
-    )
+    test_session_factory = sessionmaker(test_engine, class_=AsyncSession, expire_on_commit=False)
     async with test_session_factory() as session:
         yield session
 
@@ -52,6 +51,7 @@ async def db_session() -> AsyncIterator[AsyncSession]:
 def client() -> TestClient:
     """FastAPI 测试客户端(自动启动 lifespan 建表)。"""
     from app.main import app
+
     with TestClient(app) as c:
         yield c
 

@@ -42,9 +42,7 @@ class UserSceneRepository:
         return list(result.scalars().all())
 
     async def get(self, scene_id: UUID, user_id: UUID) -> Optional[UserScene]:
-        stmt = select(UserScene).where(
-            UserScene.id == scene_id, UserScene.user_id == user_id
-        )
+        stmt = select(UserScene).where(UserScene.id == scene_id, UserScene.user_id == user_id)
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
@@ -128,9 +126,7 @@ class UserCharacterRepository:
         result = await self.session.execute(stmt)
         return list(result.scalars().all())
 
-    async def get(
-        self, character_id: UUID, user_id: UUID
-    ) -> Optional[UserCharacter]:
+    async def get(self, character_id: UUID, user_id: UUID) -> Optional[UserCharacter]:
         stmt = select(UserCharacter).where(
             UserCharacter.id == character_id, UserCharacter.user_id == user_id
         )

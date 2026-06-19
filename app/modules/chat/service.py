@@ -83,6 +83,7 @@ class ChatService:
 
         # 加载或创建对话
         from uuid import UUID as _UUID
+
         try:
             conv_uuid = _UUID(conversation_id) if conversation_id else None
         except (ValueError, TypeError):
@@ -140,6 +141,7 @@ class ChatService:
         except Exception:
             # AI 流式中断(网络/超时/限流):保存已收到的内容,不让用户消息丢失
             from loguru import logger
+
             logger.exception("AI stream interrupted, saving partial content")
             if full_content:
                 await self.chat_repo.add_message(

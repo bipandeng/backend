@@ -33,18 +33,14 @@ class ContentRepository:
         if uid is None:
             return None
         result = await self.session.execute(
-            select(Character).where(
-                Character.id == uid, Character.is_active.is_(True)
-            )
+            select(Character).where(Character.id == uid, Character.is_active.is_(True))
         )
         return result.scalar_one_or_none()
 
     async def list_characters(self) -> list[Character]:
         """所有活跃角色(按 name 排序)。"""
         result = await self.session.execute(
-            select(Character)
-            .where(Character.is_active.is_(True))
-            .order_by(Character.name)
+            select(Character).where(Character.is_active.is_(True)).order_by(Character.name)
         )
         return list(result.scalars().all())
 
@@ -61,18 +57,13 @@ class ContentRepository:
     async def get_first_character(self) -> Character | None:
         """获取第一个可用角色(fallback)。"""
         result = await self.session.execute(
-            select(Character)
-            .where(Character.is_active.is_(True))
-            .order_by(Character.name)
-            .limit(1)
+            select(Character).where(Character.is_active.is_(True)).order_by(Character.name).limit(1)
         )
         return result.scalar_one_or_none()
 
     async def get_first_scene(self) -> Scene | None:
         """获取第一个可用场景(fallback)。"""
-        result = await self.session.execute(
-            select(Scene).order_by(Scene.title).limit(1)
-        )
+        result = await self.session.execute(select(Scene).order_by(Scene.title).limit(1))
         return result.scalar_one_or_none()
 
     async def list_scenes(self, category: str | None = None) -> list[Scene]:

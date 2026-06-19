@@ -22,6 +22,7 @@ dependencies = [
     "aiosqlite>=0.22.1",
     "sqlalchemy[asyncio]>=2.0.51",
     "email-validator>=2.3.0",
+    "qrcode[pil]>=7.4.2",
 ]
 
 [dependency-groups]

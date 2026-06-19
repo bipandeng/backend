@@ -48,6 +48,7 @@ if settings.database_url.startswith("sqlite"):
         cursor.execute("PRAGMA busy_timeout=30000")
         cursor.close()
 
+
 async_session_factory = sessionmaker(
     engine,
     class_=AsyncSession,

@@ -30,6 +30,7 @@ async def session() -> AsyncIterator[AsyncSession]:
 
 # ===== Scene =====
 
+
 async def test_create_scene_persists_user_id(session: AsyncSession):
     repo = UserSceneRepository(session)
     user_id = uuid.uuid4()
@@ -99,6 +100,7 @@ async def test_delete_scene_requires_owner(session: AsyncSession):
 
 # ===== Character =====
 
+
 async def test_create_character_persists_user_id(session: AsyncSession):
     repo = UserCharacterRepository(session)
     user_id = uuid.uuid4()
@@ -121,12 +123,10 @@ async def test_list_characters_excludes_other_users(session: AsyncSession):
     user_a, user_b = uuid.uuid4(), uuid.uuid4()
     repo = UserCharacterRepository(session)
     await repo.create(
-        user_a, "A1", None, "😀", "terracotta", "intermediate",
-        ["patient", "humorous"], ["x"], "Hi"
+        user_a, "A1", None, "😀", "terracotta", "intermediate", ["patient", "humorous"], ["x"], "Hi"
     )
     await repo.create(
-        user_b, "B1", None, "😀", "terracotta", "intermediate",
-        ["patient", "humorous"], ["x"], "Hi"
+        user_b, "B1", None, "😀", "terracotta", "intermediate", ["patient", "humorous"], ["x"], "Hi"
     )
     assert len(await repo.list_for(user_a)) == 1
     assert len(await repo.list_for(user_b)) == 1
@@ -136,8 +136,7 @@ async def test_get_character_owner_only(session: AsyncSession):
     user_a, user_b = uuid.uuid4(), uuid.uuid4()
     repo = UserCharacterRepository(session)
     char = await repo.create(
-        user_a, "A1", None, "😀", "terracotta", "intermediate",
-        ["patient", "humorous"], ["x"], "Hi"
+        user_a, "A1", None, "😀", "terracotta", "intermediate", ["patient", "humorous"], ["x"], "Hi"
     )
     assert await repo.get(char.id, user_a) is not None
     assert await repo.get(char.id, user_b) is None
@@ -147,8 +146,7 @@ async def test_delete_character_requires_owner(session: AsyncSession):
     user_a, user_b = uuid.uuid4(), uuid.uuid4()
     repo = UserCharacterRepository(session)
     char = await repo.create(
-        user_a, "A1", None, "😀", "terracotta", "intermediate",
-        ["patient", "humorous"], ["x"], "Hi"
+        user_a, "A1", None, "😀", "terracotta", "intermediate", ["patient", "humorous"], ["x"], "Hi"
     )
     assert await repo.delete(char.id, user_b) is False
     assert await repo.delete(char.id, user_a) is True
@@ -159,8 +157,15 @@ async def test_update_character_supports_partial(session: AsyncSession):
     user_id = uuid.uuid4()
     repo = UserCharacterRepository(session)
     char = await repo.create(
-        user_id, "old", None, "😀", "terracotta", "intermediate",
-        ["patient", "humorous"], ["x"], "Hi"
+        user_id,
+        "old",
+        None,
+        "😀",
+        "terracotta",
+        "intermediate",
+        ["patient", "humorous"],
+        ["x"],
+        "Hi",
     )
     updated = await repo.update(char.id, user_id, name="new")
     assert updated is not None

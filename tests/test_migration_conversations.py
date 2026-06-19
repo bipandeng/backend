@@ -13,13 +13,15 @@ async def test_conversation_character_ids_migration_sqlite():
     engine = create_async_engine("sqlite+aiosqlite:///:memory:")
     async with engine.begin() as conn:
         # 模拟迁移后的表结构
-        await conn.execute(sa.text("""
+        await conn.execute(
+            sa.text("""
             CREATE TABLE conversations (
                 id TEXT PRIMARY KEY,
                 character_id TEXT,
                 character_ids JSON NOT NULL DEFAULT '[]'
             )
-        """))
+        """)
+        )
         old_char_id = str(uuid.uuid4())
         await conn.execute(
             sa.text(
@@ -31,10 +33,12 @@ async def test_conversation_character_ids_migration_sqlite():
 
     # 模拟迁移的 UPDATE
     async with engine.begin() as conn:
-        await conn.execute(sa.text(
-            "UPDATE conversations SET character_ids = json_array(character_id) "
-            "WHERE character_id IS NOT NULL"
-        ))
+        await conn.execute(
+            sa.text(
+                "UPDATE conversations SET character_ids = json_array(character_id) "
+                "WHERE character_id IS NOT NULL"
+            )
+        )
         result = await conn.execute(sa.text("SELECT character_ids FROM conversations"))
         row = result.first()
         # SQLite JSON 列返回 str
@@ -49,13 +53,15 @@ async def test_conversation_character_ids_migration_skips_null():
     """character_id 为 NULL 的行,character_ids 保持空数组。"""
     engine = create_async_engine("sqlite+aiosqlite:///:memory:")
     async with engine.begin() as conn:
-        await conn.execute(sa.text("""
+        await conn.execute(
+            sa.text("""
             CREATE TABLE conversations (
                 id TEXT PRIMARY KEY,
                 character_id TEXT,
                 character_ids JSON NOT NULL DEFAULT '[]'
             )
-        """))
+        """)
+        )
         await conn.execute(
             sa.text(
                 "INSERT INTO conversations (id, character_id, character_ids) "
@@ -65,10 +71,12 @@ async def test_conversation_character_ids_migration_skips_null():
         )
 
     async with engine.begin() as conn:
-        await conn.execute(sa.text(
-            "UPDATE conversations SET character_ids = json_array(character_id) "
-            "WHERE character_id IS NOT NULL"
-        ))
+        await conn.execute(
+            sa.text(
+                "UPDATE conversations SET character_ids = json_array(character_id) "
+                "WHERE character_id IS NOT NULL"
+            )
+        )
         result = await conn.execute(sa.text("SELECT character_ids FROM conversations"))
         row = result.first()
         # NULL 行不应被 UPDATE 命中,保持 '[]'

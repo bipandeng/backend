@@ -56,9 +56,7 @@ class Scene(SQLModel, table=True):
     objectives_translations: dict[str, list[str]] = Field(default_factory=dict, sa_type=JSON)
 
     key_phrases: list[str] = Field(default_factory=list, sa_type=JSON)
-    key_phrases_translations: dict[str, dict[str, str]] = Field(
-        default_factory=dict, sa_type=JSON
-    )
+    key_phrases_translations: dict[str, dict[str, str]] = Field(default_factory=dict, sa_type=JSON)
 
     recommended_char_id: Optional[UUID] = Field(default=None)
     available_char_ids: list[UUID] = Field(default_factory=list, sa_type=JSON)

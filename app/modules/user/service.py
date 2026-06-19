@@ -157,8 +157,7 @@ class UserService:
         await self.rt_repo.create(
             user_id=user.id,
             token_hash=token_hash,
-            expires_at=now_naive()
-            + timedelta(days=settings.refresh_token_expire_days),
+            expires_at=now_naive() + timedelta(days=settings.refresh_token_expire_days),
         )
 
         return TokenResponse(

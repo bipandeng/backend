@@ -23,9 +23,7 @@ def upgrade() -> None:
 
     # 2. 添加 conversation_id 列(可空,旧数据允许 NULL)
     with op.batch_alter_table("user_learned_words") as batch_op:
-        batch_op.add_column(
-            sa.Column("conversation_id", sa.String(36), nullable=True)
-        )
+        batch_op.add_column(sa.Column("conversation_id", sa.String(36), nullable=True))
         batch_op.create_foreign_key(
             "fk_user_learned_words_conversation",
             "conversations",

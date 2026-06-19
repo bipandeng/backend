@@ -11,13 +11,16 @@ from pydantic import BaseModel, Field, computed_field
 # 请求
 # ============================================================
 
+
 class DailyGoalUpdateRequest(BaseModel):
     """PATCH /me/preferences/daily-goal。"""
+
     target_minutes: int = Field(ge=5, le=120)
 
 
 class LearnedWordCreateRequest(BaseModel):
     """POST /me/learned-words。"""
+
     word: str = Field(min_length=1, max_length=100)
     translation: Optional[str] = Field(default=None, max_length=200)
 
@@ -26,8 +29,10 @@ class LearnedWordCreateRequest(BaseModel):
 # 响应
 # ============================================================
 
+
 class StatsSummaryResponse(BaseModel):
     """GET /me/stats/summary。"""
+
     current_streak: int
     longest_streak: int
     total_conversations: int
@@ -40,6 +45,7 @@ class StatsSummaryResponse(BaseModel):
 
 class TodayStatsResponse(BaseModel):
     """GET /me/stats/today。"""
+
     date: str  # YYYY-MM-DD
     target_minutes: int
     completed_minutes: int
@@ -61,6 +67,7 @@ class TodayStatsResponse(BaseModel):
 
 class CalendarDayItem(BaseModel):
     """单日数据。"""
+
     date: str  # YYYY-MM-DD
     active: bool
     conversation_count: int
@@ -68,12 +75,14 @@ class CalendarDayItem(BaseModel):
 
 class StatsCalendarResponse(BaseModel):
     """GET /me/stats/calendar。"""
+
     weeks: int
     days: list[CalendarDayItem]
 
 
 class FluencyResponse(BaseModel):
     """GET /me/stats/fluency。"""
+
     pronunciation: float
     vocabulary: float
     grammar: float
@@ -84,6 +93,7 @@ class FluencyResponse(BaseModel):
 
 class RecentWordItem(BaseModel):
     """最近单词。"""
+
     word: str
     first_seen_at: datetime
     conversation_id: Optional[UUID] = None
@@ -91,23 +101,27 @@ class RecentWordItem(BaseModel):
 
 class RecentWordsResponse(BaseModel):
     """GET /me/stats/recent-words。"""
+
     words: list[RecentWordItem]
 
 
 class DailyGoalResponse(BaseModel):
     """GET/PATCH /me/preferences/daily-goal。"""
+
     target_minutes: int
     updated_at: datetime
 
 
 class UserLevelResponse(BaseModel):
     """GET /me/preferences/level。"""
+
     level: str
     native_language: str
 
 
 class SceneRecommendationResponse(BaseModel):
     """GET /me/recommendations/scene。"""
+
     scene_id: UUID
     title: str
     title_en: str
@@ -124,6 +138,7 @@ class SceneRecommendationResponse(BaseModel):
 
 class ConversationSummaryItem(BaseModel):
     """对话摘要(列表用)。"""
+
     id: UUID
     scene_id: UUID
     scene_title: str
@@ -138,12 +153,14 @@ class ConversationSummaryItem(BaseModel):
 
 class ConversationsListResponse(BaseModel):
     """GET /me/conversations + /me/recent/conversations。"""
+
     total: int
     conversations: list[ConversationSummaryItem]
 
 
 class LearnedWordResponse(BaseModel):
     """POST /me/learned-words 响应。"""
+
     id: UUID
     word: str
     translation: Optional[str]
@@ -153,4 +170,5 @@ class LearnedWordResponse(BaseModel):
 
 class DeleteAccountResponse(BaseModel):
     """POST /me/delete。"""
+
     message: str

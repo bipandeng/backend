@@ -73,9 +73,7 @@ def test_full_character_lifecycle(auth_client):
     assert r.json()["name"] == "李雷"
 
     # patch
-    r = auth_client.patch(
-        f"/api/v1/me/characters/{char_id}", json={"name": "韩梅梅"}
-    )
+    r = auth_client.patch(f"/api/v1/me/characters/{char_id}", json={"name": "韩梅梅"})
     assert r.json()["name"] == "韩梅梅"
 
     # delete
@@ -131,6 +129,7 @@ def test_cross_user_forbidden_scene(auth_client):
 
     # 换用户 B
     from app.core.security import create_access_token
+
     other_token = create_access_token(uuid.uuid4())
     auth_client.headers["Authorization"] = f"Bearer {other_token}"
 
@@ -158,6 +157,7 @@ def test_cross_user_forbidden_character(auth_client):
     char_id = r.json()["id"]
 
     from app.core.security import create_access_token
+
     other_token = create_access_token(uuid.uuid4())
     auth_client.headers["Authorization"] = f"Bearer {other_token}"
 

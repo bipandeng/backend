@@ -25,9 +25,7 @@ class UserSceneService:
         self.session = session
         self.repo = UserSceneRepository(session)
 
-    async def create_scene(
-        self, user_id: UUID, payload: UserSceneCreate
-    ):
+    async def create_scene(self, user_id: UUID, payload: UserSceneCreate):
         return await self.repo.create(
             user_id=user_id,
             title=payload.title,
@@ -78,9 +76,7 @@ class UserCharacterService:
         self.session = session
         self.repo = UserCharacterRepository(session)
 
-    async def create_character(
-        self, user_id: UUID, payload: UserCharacterCreate
-    ):
+    async def create_character(self, user_id: UUID, payload: UserCharacterCreate):
         # Pydantic 校验已在路由层完成(422),这里再做一次防御性校验
         if payload.system_prompt:
             # 二次校验(若路由层有遗漏)

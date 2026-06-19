@@ -45,6 +45,7 @@ async def send_message(
 
     第一个 yield 是 (conv, characters, scene) 元组,后续 yield StreamChunk。
     """
+
     async def event_generator():
         # 独立 session 生命周期,只跟 generator 走
         async with async_session_factory() as session:
@@ -64,6 +65,7 @@ async def send_message(
             except Exception as e:
                 # 初始化阶段出错(场景/角色/对话加载失败)
                 from loguru import logger
+
                 logger.error(f"chat stream init error: {e}")
                 return
 
@@ -73,6 +75,7 @@ async def send_message(
             except Exception as e:
                 # 流式生成中途出错(DeepSeek 超时/中断)
                 from loguru import logger
+
                 logger.error(f"chat stream error: {e}")
                 # 已 yield 的字节已发出,无法回滚;前端会看到内容截断
                 return
@@ -95,16 +98,18 @@ async def list_conversations(
             select(func.count()).select_from(Message).where(Message.conversation_id == conv.id)
         )
         msg_count = count_result.scalar() or 0
-        summary.append(ConversationSummary(
-            id=conv.id,
-            scene_id=conv.scene_id,
-            character_id=conv.character_id,
-            character_ids=[str(cid) for cid in (conv.character_ids or [])],
-            mode=conv.mode,
-            started_at=conv.started_at,
-            updated_at=conv.updated_at,
-            message_count=msg_count,
-        ))
+        summary.append(
+            ConversationSummary(
+                id=conv.id,
+                scene_id=conv.scene_id,
+                character_id=conv.character_id,
+                character_ids=[str(cid) for cid in (conv.character_ids or [])],
+                mode=conv.mode,
+                started_at=conv.started_at,
+                updated_at=conv.updated_at,
+                message_count=msg_count,
+            )
+        )
     return summary
 
 

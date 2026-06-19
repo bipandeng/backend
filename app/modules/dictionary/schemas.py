@@ -26,6 +26,6 @@ class DictionaryEntry(BaseModel):
     phonetic: str | None = None
     translations: list[TranslationItem] = Field(default_factory=list)
     examples: list[ExampleItem] = Field(default_factory=list)
-    source: Literal[
-        "free_dictionary_api", "redis_cache", "llm_generated", "not_found"
-    ] = "not_found"
+    source: Literal["free_dictionary_api", "redis_cache", "llm_generated", "not_found"] = (
+        "not_found"
+    )

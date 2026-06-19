@@ -9,10 +9,12 @@ from loguru import logger
 
 from app.config import settings
 from app.database import create_db_and_tables
+from app.modules.account.routes import router as account_router
 from app.modules.chat.routes import router as chat_router
 from app.modules.content.routes import router as content_router
 from app.modules.dictionary.routes import router as dictionary_router
-from app.modules.user.learned_words_routes import router as me_router
+from app.modules.social.routes import router as social_router, users_router as social_users_router
+from app.modules.stats.routes import router as stats_router
 from app.modules.user_content.routes import router as user_content_router
 from app.modules.user.routes import router as user_router
 
@@ -56,9 +58,14 @@ def health() -> dict:
 
 
 # 路由挂载
-app.include_router(user_router)           # /api/v1/auth/*
-app.include_router(me_router)              # /api/v1/me/*
-app.include_router(content_router)         # /api/v1/characters/* + /api/v1/scenes/*
-app.include_router(chat_router)            # /api/v1/chat/*
-app.include_router(dictionary_router)     # /api/v1/dictionary/*
-app.include_router(user_content_router)    # /api/v1/me/scenes + /api/v1/me/characters
+app.include_router(user_router)  # /api/v1/auth/*
+app.include_router(stats_router)  # /api/v1/me/* (stats, preferences, recommendations, learned-words, delete)
+app.include_router(
+    account_router
+)  # /api/v1/me/* (qrcode, level, reminder, favorites, downloads, delete)
+app.include_router(content_router)  # /api/v1/characters/* + /api/v1/scenes/*
+app.include_router(chat_router)  # /api/v1/chat/*
+app.include_router(dictionary_router)  # /api/v1/dictionary/*
+app.include_router(user_content_router)  # /api/v1/me/scenes + /api/v1/me/characters
+app.include_router(social_router)  # /api/v1/me/friends + /api/v1/me/friends/requests
+app.include_router(social_users_router)  # /api/v1/users/*

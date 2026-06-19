@@ -53,9 +53,7 @@ class StatsRepository:
         total_secs = int(result.scalar_one() or 0)
         return total_secs // 60
 
-    async def get_active_days_count(
-        self, user_id: UUID, start: datetime, end: datetime
-    ) -> int:
+    async def get_active_days_count(self, user_id: UUID, start: datetime, end: datetime) -> int:
         """时间范围内有对话的不同日期数(DATE(updated_at) distinct)。"""
         result = await self.session.execute(
             select(func.count(func.distinct(func.date(Conversation.updated_at)))).where(
@@ -108,9 +106,7 @@ class StatsRepository:
     async def get_vocabulary_size(self, user_id: UUID) -> int:
         """用户总生词数(unique word count)。"""
         result = await self.session.execute(
-            select(func.count(UserLearnedWord.id)).where(
-                UserLearnedWord.user_id == user_id
-            )
+            select(func.count(UserLearnedWord.id)).where(UserLearnedWord.user_id == user_id)
         )
         return int(result.scalar_one() or 0)
 
@@ -126,9 +122,7 @@ class StatsRepository:
     async def get_total_conversation_count(self, user_id: UUID) -> int:
         """用户总对话数。"""
         result = await self.session.execute(
-            select(func.count(Conversation.id)).where(
-                Conversation.user_id == user_id
-            )
+            select(func.count(Conversation.id)).where(Conversation.user_id == user_id)
         )
         return int(result.scalar_one() or 0)
 

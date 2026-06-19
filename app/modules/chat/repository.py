@@ -46,8 +46,7 @@ class ChatRepository:
     async def get_conversation(self, conv_id: UUID, user_id: UUID) -> Conversation | None:
         """获取对话(验证归属)。"""
         result = await self.session.execute(
-            select(Conversation)
-            .where(Conversation.id == conv_id, Conversation.user_id == user_id)
+            select(Conversation).where(Conversation.id == conv_id, Conversation.user_id == user_id)
         )
         return result.scalar_one_or_none()
 

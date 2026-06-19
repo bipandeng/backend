@@ -150,9 +150,7 @@ def test_get_character_404_other_user(client: TestClient):
 def test_patch_character_200(client_with_user: TestClient):
     r1 = client_with_user.post("/api/v1/me/characters", json=_VALID_CHARACTER_PAYLOAD)
     char_id = r1.json()["id"]
-    r2 = client_with_user.patch(
-        f"/api/v1/me/characters/{char_id}", json={"name": "new"}
-    )
+    r2 = client_with_user.patch(f"/api/v1/me/characters/{char_id}", json={"name": "new"})
     assert r2.status_code == 200
     assert r2.json()["name"] == "new"
 

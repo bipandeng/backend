@@ -18,9 +18,7 @@ class UserRepository:
 
     async def get_by_id(self, user_id: UUID) -> User | None:
         """通过 ID 查询。"""
-        result = await self.session.execute(
-            select(User).where(User.id == user_id)
-        )
+        result = await self.session.execute(select(User).where(User.id == user_id))
         return result.scalar_one_or_none()
 
     async def get_by_email(self, email: str) -> User | None:
@@ -32,16 +30,12 @@ class UserRepository:
 
     async def get_by_email_including_deleted(self, email: str) -> User | None:
         """通过邮箱查询（包括已注销账号，用于重新注册时恢复账号）。"""
-        result = await self.session.execute(
-            select(User).where(User.email == email)
-        )
+        result = await self.session.execute(select(User).where(User.email == email))
         return result.scalar_one_or_none()
 
     async def get_by_apple_id(self, apple_user_id: str) -> User | None:
         """通过 Apple user ID 查询。"""
-        result = await self.session.execute(
-            select(User).where(User.apple_user_id == apple_user_id)
-        )
+        result = await self.session.execute(select(User).where(User.apple_user_id == apple_user_id))
         return result.scalar_one_or_none()
 
     async def create(

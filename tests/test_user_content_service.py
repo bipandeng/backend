@@ -38,6 +38,7 @@ async def session() -> AsyncSession:
 
 # ===== Scene =====
 
+
 async def test_create_scene_returns_model(session: AsyncSession):
     svc = UserSceneService(session)
     payload = UserSceneCreate(title="Test", summary="S", objectives=["g"])
@@ -55,11 +56,17 @@ async def test_update_scene_other_user_raises_forbidden(session: AsyncSession):
     svc = UserSceneService(session)
     user_a = uuid.uuid4()
     user_b = uuid.uuid4()
-    scene = await svc.create_scene(user_a, UserSceneCreate(title="t", summary="s", objectives=["g"]))
+    scene = await svc.create_scene(
+        user_a, UserSceneCreate(title="t", summary="s", objectives=["g"])
+    )
     with pytest.raises(ForbiddenError):
-        await svc.update_scene(scene.id, user_b, UserSceneCreate(title="hack", summary="s", objectives=["g"]))
+        await svc.update_scene(
+            scene.id, user_b, UserSceneCreate(title="hack", summary="s", objectives=["g"])
+        )
     # owner 能 update
-    updated = await svc.update_scene(scene.id, user_a, UserSceneCreate(title="new", summary="s", objectives=["g"]))
+    updated = await svc.update_scene(
+        scene.id, user_a, UserSceneCreate(title="new", summary="s", objectives=["g"])
+    )
     assert updated.title == "new"
 
 
@@ -67,12 +74,15 @@ async def test_delete_scene_other_user_raises_forbidden(session: AsyncSession):
     svc = UserSceneService(session)
     user_a = uuid.uuid4()
     user_b = uuid.uuid4()
-    scene = await svc.create_scene(user_a, UserSceneCreate(title="t", summary="s", objectives=["g"]))
+    scene = await svc.create_scene(
+        user_a, UserSceneCreate(title="t", summary="s", objectives=["g"])
+    )
     with pytest.raises(ForbiddenError):
         await svc.delete_scene(scene.id, user_b)
 
 
 # ===== Character =====
+
 
 async def test_create_character_forbidden_prompt_raises(session: AsyncSession):
     """违禁词在 schema 层就被 Pydantic 拦截,不会进入 DB。"""

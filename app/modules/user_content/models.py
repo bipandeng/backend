@@ -24,9 +24,7 @@ class UserScene(SQLModel, table=True):
     created_at: datetime = Field(default_factory=now_naive, nullable=False)
     updated_at: datetime = Field(default_factory=now_naive, nullable=False)
 
-    __table_args__ = (
-        Index("idx_user_scenes_user_created", "user_id", "created_at"),
-    )
+    __table_args__ = (Index("idx_user_scenes_user_created", "user_id", "created_at"),)
 
 
 class UserCharacter(SQLModel, table=True):
@@ -51,6 +49,4 @@ class UserCharacter(SQLModel, table=True):
     created_at: datetime = Field(default_factory=now_naive, nullable=False)
     updated_at: datetime = Field(default_factory=now_naive, nullable=False)
 
-    __table_args__ = (
-        Index("idx_user_characters_user_created", "user_id", "created_at"),
-    )
+    __table_args__ = (Index("idx_user_characters_user_created", "user_id", "created_at"),)
