@@ -122,10 +122,7 @@ class UserCharacterService:
         if existing is None:
             raise NotFoundError("角色不存在")
         data = payload.model_dump(exclude_unset=True)
-        updated = await self.repo.update(character_id, user_id, **data)
-        if updated is None:
-            raise ForbiddenError("无权访问该资源")
-        return updated
+        return await self.repo.update(character_id, user_id, **data)
 
     async def delete_character(self, character_id: UUID, user_id: UUID) -> None:
         # 先检查是否存在（不过滤 owner）

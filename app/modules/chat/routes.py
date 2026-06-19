@@ -122,6 +122,7 @@ async def get_conversation_detail(
         id=conv.id,
         scene_id=conv.scene_id,
         character_id=conv.character_id,
+        character_ids=[str(cid) for cid in (conv.character_ids or [])],
         mode=conv.mode,
         started_at=conv.started_at,
         updated_at=conv.updated_at,

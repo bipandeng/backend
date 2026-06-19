@@ -65,3 +65,14 @@ class RateLimitError(AppError):
             message=message,
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
         )
+
+
+class ConflictError(AppError):
+    """资源冲突 (409)。"""
+
+    def __init__(self, message: str = "资源冲突", code: str = "CONFLICT") -> None:
+        super().__init__(
+            code=code,
+            message=message,
+            status_code=status.HTTP_409_CONFLICT,
+        )

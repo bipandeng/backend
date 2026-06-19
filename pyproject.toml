@@ -7,7 +7,7 @@ dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.32.0",
     "sqlmodel>=0.0.22",
-    "pydantic>=2.9.0",
+    "pydantic[email]>=2.9.0",
     "pydantic-settings>=2.6.0",
     "alembic>=1.13.0",
     "pyjwt>=2.9.0",
@@ -19,6 +19,9 @@ dependencies = [
     "loguru>=0.7.2",
     "sentry-sdk[fastapi]>=2.18.0",
     "python-multipart>=0.0.12",
+    "aiosqlite>=0.22.1",
+    "sqlalchemy[asyncio]>=2.0.51",
+    "email-validator>=2.3.0",
 ]
 
 [dependency-groups]
