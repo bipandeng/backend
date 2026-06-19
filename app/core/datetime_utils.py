@@ -28,3 +28,20 @@ def now_naive() -> datetime:
     """
     return (datetime.now(timezone.utc) + CHINA_OFFSET).replace(tzinfo=None)
 
+
+def datetime_to_utc_iso(dt: datetime) -> str:
+    """把 UTC+8 naive datetime 转为 UTC ISO + 'Z' 后缀。
+
+    适用场景:DB 存 UTC+8 naive,API 响应要 UTC ISO 格式(iOS 期望)。
+
+    Args:
+        dt: 实际表示 UTC+8 时间的 naive datetime
+
+    Returns:
+        "YYYY-MM-DDTHH:MM:SSZ" 格式的 UTC 字符串
+    """
+    # 假设 dt 是 UTC+8,转 UTC 等于减 8 小时
+    from datetime import timedelta
+    utc_dt = dt - timedelta(hours=8)
+    return utc_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
