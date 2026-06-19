@@ -1,5 +1,6 @@
 """Content 模块 Pydantic schemas(含 5 语言翻译字段)。"""
 
+from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -21,6 +22,9 @@ class CharacterResponse(BaseModel):
     greeting: str
     greeting_translations: dict[str, str]
     avatar_emoji: str | None
+    is_user_created: bool = False
+    is_user_creatable: bool = True
+    created_by: Optional[dict] = None
 
     class Config:
         from_attributes = True
@@ -45,6 +49,8 @@ class SceneResponse(BaseModel):
     min_participants: int
     max_participants: int
     estimated_minutes: int
+    is_user_created: bool = False
+    created_by: Optional[dict] = None
 
     class Config:
         from_attributes = True
