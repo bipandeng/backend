@@ -47,6 +47,7 @@
 | `id` | `UUID` PK | default uuid4 | 角色主键 |
 | `user_id` | `UUID` FK→users.id | NOT NULL, ON DELETE CASCADE | 所属用户 ID(创建者) |
 | `name` | `VARCHAR(100)` | NOT NULL | 角色姓名(如 "李雷") |
+| `subtitle` | `VARCHAR(100)` | NULL | 角色副标题(如 "中国留学生",简短描述身份) |
 | `avatar_emoji` | `VARCHAR(16)` | NOT NULL | 头像 emoji(单个,后端 regex 校验) |
 | `avatar_color` | `VARCHAR(20)` | NOT NULL | 头像背景色(terracotta / olive / stone 三选一) |
 | `origin` | `VARCHAR(100)` | NULL | 出身地(如 "北京") |
@@ -174,6 +175,7 @@ iOS 兼容:读取时降级 `characterIds.first ?? characterId`(Phase 2 同步改
       {
         "id": "uuid",
         "name": "李雷",
+        "subtitle": "中国留学生",
         "avatar_emoji": "👨‍🎓",
         "avatar_color": "terracotta",
         "subtitle": null,
@@ -206,6 +208,7 @@ iOS 兼容:读取时降级 `characterIds.first ?? characterId`(Phase 2 同步改
   ```json
   {
     "name": "李雷",
+    "subtitle": "中国留学生",
     "avatar_emoji": "👨‍🎓",
     "avatar_color": "terracotta",
     "origin": "北京",
@@ -220,6 +223,7 @@ iOS 兼容:读取时降级 `characterIds.first ?? characterId`(Phase 2 同步改
   ```
 - 校验汇总:
   - `name`:1-100
+  - `subtitle`:≤ 100,可空
   - `avatar_emoji`:单个 emoji(regex `^[\p{Emoji_Presentation}]$`,长度按 UTF-8 byte ≤ 16)
   - `avatar_color`:`Literal["terracotta", "olive", "stone"]`
   - `origin` / `accent`:≤ 100,可空
@@ -306,6 +310,7 @@ from typing import Literal
 
 class UserCharacterCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100, description="角色姓名")
+    subtitle: str | None = Field(default=None, max_length=100, description="角色副标题")
     avatar_emoji: str = Field(min_length=1, max_length=16, description="单个 emoji")
     avatar_color: Literal["terracotta", "olive", "stone"] = Field(description="头像背景色")
     origin: str | None = Field(default=None, max_length=100)
