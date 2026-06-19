@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from app.core.datetime_utils import datetime_to_utc_iso, now_naive
+from app.core.datetime_utils import datetime_to_utc_iso, now, now_naive
 
 
 def test_to_utc_iso_formats_correctly():
@@ -29,3 +29,10 @@ def test_now_naive_still_works():
     result = now_naive()
     assert isinstance(result, datetime)
     assert result.tzinfo is None
+
+
+def test_now_returns_tz_aware():
+    """now() 返回带时区信息的 UTC+8 时间"""
+    result = now()
+    assert isinstance(result, datetime)
+    assert result.tzinfo is not None
