@@ -33,6 +33,7 @@ class Character(SQLModel, table=True):
     system_prompt: Optional[str] = Field(default=None)
 
     is_active: bool = Field(default=True, index=True)
+    is_user_creatable: bool = Field(default=True, nullable=False)
     created_at: datetime = Field(default_factory=now_naive)
     updated_at: datetime = Field(default_factory=now_naive)
 
