@@ -231,15 +231,112 @@ class UserCharacter(SQLModel, table=True):
     )
 ```
 
-- [ ] **Step 5: 初始化 Alembic**
+- [ ] **Step 5: 手动初始化 Alembic 配置**
 
-(若 `migrations/` 目录和 `alembic.ini` 已存在,跳过此步。)
+`migrations/` 目录已存在(空),`alembic.ini` 不存在。不要跑 `alembic init`(会因目录已存在而失败)。
 
-```bash
-uv run alembic init migrations
+新建 `alembic.ini`(项目根):
+
+```ini
+[alembic]
+script_location = migrations
+prepend_sys_path = .
+sqlalchemy.url = sqlite:///./lingua_scene.db
+
+[loggers]
+keys = root,sqlalchemy,alembic
+
+[handlers]
+keys = console
+
+[formatters]
+keys = generic
+
+[logger_root]
+level = WARN
+handlers = console
+qualname =
+
+[logger_sqlalchemy]
+level = WARN
+handlers =
+qualname = sqlalchemy.engine
+
+[logger_alembic]
+level = INFO
+handlers =
+qualname = alembic
+
+[handler_console]
+class = StreamHandler
+args = (sys.stderr,)
+level = NOTSET
+formatter = generic
+
+[formatter_generic]
+format = %(levelname)-5.5s [%(name)s] %(message)s
+datefmt = %H:%M:%S
 ```
 
-- [ ] **Step 6: 写 4 个 migration**
+新建 `migrations/env.py`:
+
+```python
+"""Alembic env:使用 SQLModel metadata。"""
+
+from logging.config import fileConfig
+
+from alembic import context
+from sqlalchemy import engine_from_config, pool
+
+from app.config import settings
+from app.core.datetime_utils import now_naive  # noqa: F401  触发 model 注册
+from sqlmodel import SQLModel
+
+# 导入所有模型以确保 metadata 注册完整
+from app.modules.user.models import User, LearnedWord  # noqa: F401
+from app.modules.content.models import Character, Scene  # noqa: F401
+from app.modules.chat.models import Conversation, Message  # noqa: F401
+
+config = context.config
+config.set_main_option("sqlalchemy.url", settings.database_url)
+
+if config.config_file_name is not None:
+    fileConfig(config.config_file_name)
+
+target_metadata = SQLModel.metadata
+
+
+def run_migrations_offline() -> None:
+    url = config.get_main_option("sqlalchemy.url")
+    context.configure(
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+
+def run_migrations_online() -> None:
+    connectable = engine_from_config(
+        config.get_section(config.config_ini_section, {}),
+        prefix="sqlalchemy.",
+        poolclass=pool.NullPool,
+    )
+    with connectable.connect() as connection:
+        context.configure(connection=connection, target_metadata=target_metadata)
+        with context.begin_transaction():
+            context.run_migrations()
+
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()
+```
+
+(后续 Task 2 Step 6 仍写 4 个 migration 文件。)
 
 `migrations/versions/0001_add_characters_is_user_creatable.py`:
 
