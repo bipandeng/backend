@@ -9,11 +9,13 @@ from app.config import settings
 from sqlmodel import SQLModel
 
 # 导入所有模型以确保 metadata 注册完整
-from app.modules.user.models import User, LearnedWord  # noqa: F401
+from app.modules.user.models import User  # noqa: F401
 from app.modules.content.models import Character, Scene  # noqa: F401
 from app.modules.chat.models import Conversation, Message, ConversationParticipant  # noqa: F401
 from app.modules.user_content.models import UserScene, UserCharacter  # noqa: F401
-from app.modules.stats.models import UserStats, DailyGoal  # noqa: F401
+from app.modules.stats.models import UserPreference, UserLearnedWord  # noqa: F401
+from app.modules.account.models import UserFavoriteCharacter, UserFavoriteScene, UserSceneDownload  # noqa: F401
+from app.modules.social.models import FriendRequest, Friendship  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url.replace("+aiosqlite", ""))
