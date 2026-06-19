@@ -1,43 +1,60 @@
-"""学习统计 + 每日目标模型。"""
+"""学习统计 + 用户偏好模型。"""
 
-from datetime import date as date_type
-from app.core.datetime_utils import now_naive
 from datetime import datetime
-from app.core.datetime_utils import now_naive
+from typing import Optional
 from uuid import UUID, uuid4
 
 from sqlmodel import Field, SQLModel
+from sqlalchemy import UniqueConstraint
+
+from app.core.datetime_utils import now_naive
 
 
-class UserStats(SQLModel, table=True):
-    """用户学习统计(连续天数、对话次数、学习时长等)。"""
+class UserPreference(SQLModel, table=True):
+    """用户偏好配置(每日目标等可编辑字段)。
 
-    __tablename__ = "user_stats"
+    每用户 1 行;target_minutes 由用户通过 PATCH /me/preferences/daily-goal 修改。
+    """
 
-    user_id: UUID = Field(foreign_key="users.id", primary_key=True)
+    __tablename__ = "user_preferences"
 
-    current_streak: int = Field(default=0)
-    longest_streak: int = Field(default=0)
-    total_conversations: int = Field(default=0)
-    total_minutes_spent: int = Field(default=0)
-    words_learned: int = Field(default=0)
-    scenes_completed: int = Field(default=0)
-    fluency_score: int = Field(default=0)
-
-    last_active_date: date_type | None = Field(default=None)
+    user_id: UUID = Field(
+        foreign_key="users.id",
+        primary_key=True,
+        ondelete="CASCADE",
+    )
+    target_minutes: int = Field(default=15, ge=5, le=120)
     updated_at: datetime = Field(default_factory=now_naive)
 
 
-class DailyGoal(SQLModel, table=True):
-    """每日学习目标(分钟数 + 对话数)。"""
+class UserLearnedWord(SQLModel, table=True):
+    """用户生词本(学习过程中掌握的单词)。
 
-    __tablename__ = "daily_goals"
+    原 learned_words 表迁移:
+    - 表名 learned_words → user_learned_words
+    - learned_at → first_seen_at(字段重命名)
+    - 新增 conversation_id(可空,旧数据允许 NULL)
+    - 新增 UNIQUE(user_id, word) 约束
+    """
+
+    __tablename__ = "user_learned_words"
 
     id: UUID = Field(default_factory=uuid4, primary_key=True)
-    user_id: UUID = Field(foreign_key="users.id", index=True)
-    date: date_type
+    user_id: UUID = Field(
+        foreign_key="users.id",
+        index=True,
+        ondelete="CASCADE",
+    )
+    conversation_id: Optional[UUID] = Field(
+        default=None,
+        foreign_key="conversations.id",
+        ondelete="SET NULL",
+    )
+    word: str = Field(max_length=64)
+    translation: Optional[str] = Field(default=None, max_length=200)
+    mastery_level: int = Field(default=0, ge=0, le=100)
+    first_seen_at: datetime = Field(default_factory=now_naive)
 
-    target_minutes: int = Field(default=15)
-    completed_minutes: int = Field(default=0)
-    target_conversations: int = Field(default=3)
-    completed_conversations: int = Field(default=0)
+    __table_args__ = (
+        UniqueConstraint("user_id", "word", name="uq_user_learned_word"),
+    )
