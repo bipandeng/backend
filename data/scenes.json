@@ -1,0 +1,434 @@
+[
+  {
+    "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "title": "咖啡馆点单",
+    "title_en": "Coffee Shop Ordering",
+    "category": "daily",
+    "difficulty": "beginner",
+    "summary": "在西雅图一家独立咖啡馆点一杯咖啡,顺便跟店员寒暄。",
+    "summary_translations": {
+      "zh-Hans": "在西雅图一家独立咖啡馆点一杯咖啡,顺便跟店员寒暄。",
+      "zh-Hant": "在西雅圖一家獨立咖啡館點一杯咖啡,順便跟店員寒暄。",
+      "en": "Order a coffee at an indie Seattle café and make small talk with the barista.",
+      "ja": "シアトルのインディーカフェでコーヒーを注文し、バリスタと雑談する。",
+      "ko": "시애틀 인디 카페에서 커피를 주문하고 바리스타와 잡담하기."
+    },
+    "objectives": ["点单", "寒暄", "询问推荐"],
+    "objectives_translations": {
+      "zh-Hans": ["点单", "寒暄", "询问推荐"],
+      "zh-Hant": ["點單", "寒暄", "詢問推薦"],
+      "en": ["Order a drink", "Make small talk", "Ask for recommendations"],
+      "ja": ["注文する", "世間話をする", "おすすめを聞く"],
+      "ko": ["주문하기", "잡담하기", "추천 요청하기"]
+    },
+    "key_phrases": [
+      "Hi! Can I get a latte please?",
+      "What size would you like?",
+      "Small, please. How much is that?",
+      "Would you like it hot or iced?",
+      "Anything else for you?"
+    ],
+    "key_phrases_translations": {
+      "zh-Hans": {
+        "Hi! Can I get a latte please?": "嗨!我能要一杯拿铁吗?",
+        "What size would you like?": "您要多大杯的?",
+        "Small, please. How much is that?": "小杯,谢谢。多少钱?",
+        "Would you like it hot or iced?": "您要热的还是冰的?",
+        "Anything else for you?": "还需要别的吗?"
+      },
+      "en": {
+        "Hi! Can I get a latte please?": "Hi! Can I get a latte please?",
+        "What size would you like?": "What size would you like?",
+        "Small, please. How much is that?": "Small, please. How much is that?",
+        "Would you like it hot or iced?": "Would you like it hot or iced?",
+        "Anything else for you?": "Anything else for you?"
+      },
+      "ja": {
+        "Hi! Can I get a latte please?": "やあ!ラテをいただけますか?",
+        "What size would you like?": "どのサイズにしますか?",
+        "Small, please. How much is that?": "スモールで、お願いします。おいくらですか?",
+        "Would you like it hot or iced?": "ホットとアイス、どちらにしますか?",
+        "Anything else for you?": "他にご注文はありますか?"
+      },
+      "ko": {
+        "Hi! Can I get a latte please?": "안녕하세요! 라떼 하나 주실래요?",
+        "What size would you like?": "어떤 사이즈로 드릴까요?",
+        "Small, please. How much is that?": "스몰로 주세요. 얼마예요?",
+        "Would you like it hot or iced?": "뜨거운 거 드릴까요, 차가운 거 드릴까요?",
+        "Anything else for you?": "다른 것도 필요하세요?"
+      },
+      "zh-Hant": {
+        "Hi! Can I get a latte please?": "嗨!我能要一杯拿鐵嗎?",
+        "What size would you like?": "您要多大杯的?",
+        "Small, please. How much is that?": "小杯,謝謝。多少錢?",
+        "Would you like it hot or iced?": "您要熱的還是冰的?",
+        "Anything else for you?": "還需要別的嗎?"
+      }
+    },
+    "recommended_char_id": "11111111-1111-1111-1111-111111111111",
+    "available_char_ids": ["11111111-1111-1111-1111-111111111111"],
+    "min_participants": 1,
+    "max_participants": 1,
+    "estimated_minutes": 10
+  },
+  {
+    "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+    "title": "机场值机",
+    "title_en": "Airport Check-in",
+    "category": "travel",
+    "difficulty": "beginner",
+    "summary": "在国际机场办理登机手续,确认座位和行李。",
+    "summary_translations": {
+      "zh-Hans": "在国际机场办理登机手续,确认座位和行李。",
+      "zh-Hant": "在國際機場辦理登機手續,確認座位和行李。",
+      "en": "Check in at an international airport, confirm seats and luggage.",
+      "ja": "国際空港でチェックインし、座席と手荷物を確認する。",
+      "ko": "국제 공항에서 체크인하고 좌석과 수하물을 확인하기."
+    },
+    "objectives": ["办理登机", "确认行李", "询问登机口"],
+    "objectives_translations": {
+      "zh-Hans": ["办理登机", "确认行李", "询问登机口"],
+      "zh-Hant": ["辦理登機", "確認行李", "詢問登機口"],
+      "en": ["Check in", "Confirm luggage", "Ask about gate"],
+      "ja": ["チェックインする", "手荷物について確認する", "搭乗口を聞く"],
+      "ko": ["체크인하기", "수하물 확인하기", "탑승구 묻기"]
+    },
+    "key_phrases": [
+      "I'd like to check in for my flight.",
+      "How many bags are you checking?",
+      "Just this one carry-on.",
+      "Your gate is B12, boarding at 10:30.",
+      "Enjoy your flight!"
+    ],
+    "key_phrases_translations": {
+      "zh-Hans": {
+        "I'd like to check in for my flight.": "我想办理登机手续。",
+        "How many bags are you checking?": "您有几件托运行李?",
+        "Just this one carry-on.": "就这一件随身行李。",
+        "Your gate is B12, boarding at 10:30.": "您的登机口是 B12,10:30 开始登机。",
+        "Enjoy your flight!": "祝您旅途愉快!"
+      },
+      "en": {
+        "I'd like to check in for my flight.": "I'd like to check in for my flight.",
+        "How many bags are you checking?": "How many bags are you checking?",
+        "Just this one carry-on.": "Just this one carry-on.",
+        "Your gate is B12, boarding at 10:30.": "Your gate is B12, boarding at 10:30.",
+        "Enjoy your flight!": "Enjoy your flight!"
+      },
+      "ja": {
+        "I'd like to check in for my flight.": "飛行機のチェックインをお願いします。",
+        "How many bags are you checking?": "預け入れる荷物はいくつですか?",
+        "Just this one carry-on.": "機内持ち込みはこれだけの一つです。",
+        "Your gate is B12, boarding at 10:30.": "搭乗口は B12、搭乗開始は 10:30 です。",
+        "Enjoy your flight!": "良い旅を!"
+      },
+      "ko": {
+        "I'd like to check in for my flight.": "비행기 체크인 하려고요.",
+        "How many bags are you checking?": "위탁 수하물은 몇 개 인가요?",
+        "Just this one carry-on.": "이것 하나만 기내 반입입니다.",
+        "Your gate is B12, boarding at 10:30.": "탑승구는 B12, 10:30 에 탑승 시작입니다.",
+        "Enjoy your flight!": "좋은 여행 되세요!"
+      },
+      "zh-Hant": {
+        "I'd like to check in for my flight.": "我想辦理登機手續。",
+        "How many bags are you checking?": "您有幾件托運行李?",
+        "Just this one carry-on.": "就這一件隨身行李。",
+        "Your gate is B12, boarding at 10:30.": "您的登機口是 B12,10:30 開始登機。",
+        "Enjoy your flight!": "祝您旅途愉快!"
+      }
+    },
+    "recommended_char_id": "11111111-1111-1111-1111-111111111111",
+    "available_char_ids": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"],
+    "min_participants": 1,
+    "max_participants": 1,
+    "estimated_minutes": 8
+  },
+  {
+    "id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+    "title": "工作面试",
+    "title_en": "Job Interview",
+    "category": "business",
+    "difficulty": "advanced",
+    "summary": "在投资银行面试中讨论市场观点和职业经历。",
+    "summary_translations": {
+      "zh-Hans": "在投资银行面试中讨论市场观点和职业经历。",
+      "zh-Hant": "在投資銀行面試中討論市場觀點和職業經歷。",
+      "en": "Discuss market views and career experience in an investment bank interview.",
+      "ja": "投資銀行の面接で市場の見解と職務経験を議論する。",
+      "ko": "투자 은행 면접에서 시장 견해와 경력 논의하기."
+    },
+    "objectives": ["自我介绍", "讨论市场", "询问职业发展"],
+    "objectives_translations": {
+      "zh-Hans": ["自我介绍", "讨论市场", "询问职业发展"],
+      "zh-Hant": ["自我介紹", "討論市場", "詢問職業發展"],
+      "en": ["Introduce yourself", "Discuss the market", "Ask about career growth"],
+      "ja": ["自己紹介をする", "市場について議論する", "キャリア成長について聞く"],
+      "ko": ["자기소개하기", "시장 논의하기", "커리어 성장 묻기"]
+    },
+    "key_phrases": [
+      "Tell me about yourself.",
+      "I have five years of experience in equity research.",
+      "How do you see the market evolving this year?",
+      "What's your biggest weakness?",
+      "When can you start?"
+    ],
+    "key_phrases_translations": {
+      "zh-Hans": {
+        "Tell me about yourself.": "请介绍一下你自己。",
+        "I have five years of experience in equity research.": "我有 5 年股票研究经验。",
+        "How do you see the market evolving this year?": "你怎么看今年市场的演变?",
+        "What's your biggest weakness?": "你最大的缺点是什么?",
+        "When can you start?": "你什么时候能入职?"
+      },
+      "en": {
+        "Tell me about yourself.": "Tell me about yourself.",
+        "I have five years of experience in equity research.": "I have five years of experience in equity research.",
+        "How do you see the market evolving this year?": "How do you see the market evolving this year?",
+        "What's your biggest weakness?": "What's your biggest weakness?",
+        "When can you start?": "When can you start?"
+      },
+      "ja": {
+        "Tell me about yourself.": "自己紹介をお願いします。",
+        "I have five years of experience in equity research.": "私は 5 年間のエクイティリサーチ経験があります。",
+        "How do you see the market evolving this year?": "今年の市場がどう進化すると見ていますか?",
+        "What's your biggest weakness?": "あなたの最大の弱点は何ですか?",
+        "When can you start?": "いつから入社できますか?"
+      },
+      "ko": {
+        "Tell me about yourself.": "자기소개 부탁드립니다.",
+        "I have five years of experience in equity research.": "저는 5 년간 주식 리서치 경험이 있습니다.",
+        "How do you see the market evolving this year?": "올해 시장이 어떻게 발전할 것 같나요?",
+        "What's your biggest weakness?": "가장 큰 약점이 무엇인가요?",
+        "When can you start?": "언제부터 출근할 수 있나요?"
+      },
+      "zh-Hant": {
+        "Tell me about yourself.": "請介紹一下你自己。",
+        "I have five years of experience in equity research.": "我有 5 年股票研究經驗。",
+        "How do you see the market evolving this year?": "你怎麼看今年市場的演變?",
+        "What's your biggest weakness?": "你最大的缺點是什麼?",
+        "When can you start?": "你什麼時候能入職?"
+      }
+    },
+    "recommended_char_id": "22222222-2222-2222-2222-222222222222",
+    "available_char_ids": ["22222222-2222-2222-2222-222222222222"],
+    "min_participants": 1,
+    "max_participants": 1,
+    "estimated_minutes": 20
+  },
+  {
+    "id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+    "title": "酒吧闲聊",
+    "title_en": "Pub Conversation",
+    "category": "daily",
+    "difficulty": "intermediate",
+    "summary": "在伦敦一家传统酒吧跟朋友闲聊。",
+    "summary_translations": {
+      "zh-Hans": "在伦敦一家传统酒吧跟朋友闲聊。",
+      "zh-Hant": "在倫敦一家傳統酒吧跟朋友閒聊。",
+      "en": "Have a casual chat with friends at a traditional London pub.",
+      "ja": "ロンドンの伝統的なパブで友達と雑談する。",
+      "ko": "런던의 전통적인 펍에서 친구와 잡담하기."
+    },
+    "objectives": ["寒暄", "讨论周末", "讨论兴趣爱好"],
+    "objectives_translations": {
+      "zh-Hans": ["寒暄", "讨论周末", "讨论兴趣爱好"],
+      "zh-Hant": ["寒暄", "討論週末", "討論興趣愛好"],
+      "en": ["Make small talk", "Discuss the weekend", "Talk about hobbies"],
+      "ja": ["世間話をする", "週末について話す", "趣味について話す"],
+      "ko": ["잡담하기", "주말 논의하기", "취미 이야기하기"]
+    },
+    "key_phrases": [
+      "What have you been up to?",
+      "Fancy a pint?",
+      "Not much, just the usual.",
+      "Have you seen any good films lately?",
+      "Same time next week?"
+    ],
+    "key_phrases_translations": {
+      "zh-Hans": {
+        "What have you been up to?": "你最近在忙什么?",
+        "Fancy a pint?": "来一杯?",
+        "Not much, just the usual.": "没什么,老样子。",
+        "Have you seen any good films lately?": "最近看了什么好电影?",
+        "Same time next week?": "下周同一时间?"
+      },
+      "en": {
+        "What have you been up to?": "What have you been up to?",
+        "Fancy a pint?": "Fancy a pint?",
+        "Not much, just the usual.": "Not much, just the usual.",
+        "Have you seen any good films lately?": "Have you seen any good films lately?",
+        "Same time next week?": "Same time next week?"
+      },
+      "ja": {
+        "What have you been up to?": "最近何してた?",
+        "Fancy a pint?": "一杯どう?",
+        "Not much, just the usual.": "特に何でもない、いつもの感じ。",
+        "Have you seen any good films lately?": "最近いい映画観た?",
+        "Same time next week?": "来週も同じ時間?"
+      },
+      "ko": {
+        "What have you been up to?": "요즘 뭐 하고 다녀요?",
+        "Fancy a pint?": "한 잔 할래요?",
+        "Not much, just the usual.": "별 거 없이, 그냥 평소처럼요.",
+        "Have you seen any good films lately?": "요즘 좋은 영화 봤어요?",
+        "Same time next week?": "다음 주에도 같은 시간에요?"
+      },
+      "zh-Hant": {
+        "What have you been up to?": "你最近在忙什麼?",
+        "Fancy a pint?": "來一杯?",
+        "Not much, just the usual.": "沒什麼,老樣子。",
+        "Have you seen any good films lately?": "最近看了什麼好電影?",
+        "Same time next week?": "下週同一時間?"
+      }
+    },
+    "recommended_char_id": "22222222-2222-2222-2222-222222222222",
+    "available_char_ids": ["22222222-2222-2222-2222-222222222222", "11111111-1111-1111-1111-111111111111"],
+    "min_participants": 1,
+    "max_participants": 2,
+    "estimated_minutes": 15
+  },
+  {
+    "id": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+    "title": "新闻讨论",
+    "title_en": "News Discussion",
+    "category": "academic",
+    "difficulty": "advanced",
+    "summary": "在咖啡馆讨论本周国际新闻。",
+    "summary_translations": {
+      "zh-Hans": "在咖啡馆讨论本周国际新闻。",
+      "zh-Hant": "在咖啡館討論本週國際新聞。",
+      "en": "Discuss this week's international news at a café.",
+      "ja": "カフェで今週の国際ニュースについて議論する。",
+      "ko": "카페에서 이번 주 국제 뉴스 논의하기."
+    },
+    "objectives": ["分享观点", "引用数据", "讨论影响"],
+    "objectives_translations": {
+      "zh-Hans": ["分享观点", "引用数据", "讨论影响"],
+      "zh-Hant": ["分享觀點", "引用數據", "討論影響"],
+      "en": ["Share views", "Cite data", "Discuss implications"],
+      "ja": ["見解を共有する", "データを引用する", "影響について議論する"],
+      "ko": ["의견 공유하기", "데이터 인용하기", "영향 논의하기"]
+    },
+    "key_phrases": [
+      "Have you been following the news lately?",
+      "I read an interesting article this morning.",
+      "According to the latest data...",
+      "What do you think the long-term impact will be?",
+      "I have mixed feelings about it."
+    ],
+    "key_phrases_translations": {
+      "zh-Hans": {
+        "Have you been following the news lately?": "你最近有关注新闻吗?",
+        "I read an interesting article this morning.": "我今早读了一篇有趣的文章。",
+        "According to the latest data...": "根据最新数据...",
+        "What do you think the long-term impact will be?": "你觉得长期影响会是什么?",
+        "I have mixed feelings about it.": "我对此感觉复杂。"
+      },
+      "en": {
+        "Have you been following the news lately?": "Have you been following the news lately?",
+        "I read an interesting article this morning.": "I read an interesting article this morning.",
+        "According to the latest data...": "According to the latest data...",
+        "What do you think the long-term impact will be?": "What do you think the long-term impact will be?",
+        "I have mixed feelings about it.": "I have mixed feelings about it."
+      },
+      "ja": {
+        "Have you been following the news lately?": "最近ニュース追ってる?",
+        "I read an interesting article this morning.": "今朝、面白い記事を読んだ。",
+        "According to the latest data...": "最新のデータによると...",
+        "What do you think the long-term impact will be?": "長期的にはどんな影響があると思う?",
+        "I have mixed feelings about it.": "複雑な気持ちだ。"
+      },
+      "ko": {
+        "Have you been following the news lately?": "요즘 뉴스 따라가고 있어요?",
+        "I read an interesting article this morning.": "오늘 아침에 흥미로운 기사를 읽었어요.",
+        "According to the latest data...": "최신 데이터에 따르면...",
+        "What do you think the long-term impact will be?": "장기적으로 어떤 영향이 있을 것 같아요?",
+        "I have mixed feelings about it.": "복잡한 마음이에요."
+      },
+      "zh-Hant": {
+        "Have you been following the news lately?": "你最近有關注新聞嗎?",
+        "I read an interesting article this morning.": "我今早讀了一篇有趣的文章。",
+        "According to the latest data...": "根據最新數據...",
+        "What do you think the long-term impact will be?": "你覺得長期影響會是什麼?",
+        "I have mixed feelings about it.": "我對此感覺複雜。"
+      }
+    },
+    "recommended_char_id": "66666666-6666-6666-6666-666666666666",
+    "available_char_ids": ["66666666-6666-6666-6666-666666666666", "22222222-2222-2222-2222-222222222222"],
+    "min_participants": 1,
+    "max_participants": 2,
+    "estimated_minutes": 25
+  },
+  {
+    "id": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+    "title": "学术办公室",
+    "title_en": "Academic Office Hours",
+    "category": "academic",
+    "difficulty": "advanced",
+    "summary": "在大学办公室跟教授讨论论文选题。",
+    "summary_translations": {
+      "zh-Hans": "在大学办公室跟教授讨论论文选题。",
+      "zh-Hant": "在大學辦公室跟教授討論論文選題。",
+      "en": "Discuss thesis topics with a professor at their office.",
+      "ja": "大学のオフィスで教授と論文のテーマについて議論する。",
+      "ko": "대학 사무실에서 교수와 논문 주제 논의하기."
+    },
+    "objectives": ["说明研究兴趣", "讨论可行性", "安排下一步"],
+    "objectives_translations": {
+      "zh-Hans": ["说明研究兴趣", "讨论可行性", "安排下一步"],
+      "zh-Hant": ["說明研究興趣", "討論可行性", "安排下一步"],
+      "en": ["State research interests", "Discuss feasibility", "Arrange next steps"],
+      "ja": ["研究関心を述べる", "実現可能性について議論する", "次のステップを決める"],
+      "ko": ["연구 관심 설명하기", "실현 가능성 논의하기", "다음 단계 정하기"]
+    },
+    "key_phrases": [
+      "I wanted to talk about my thesis topic.",
+      "What drew you to this area of study?",
+      "Have you looked at the existing literature?",
+      "I think a comparative approach would work well.",
+      "Let's schedule a follow-up meeting."
+    ],
+    "key_phrases_translations": {
+      "zh-Hans": {
+        "I wanted to talk about my thesis topic.": "我想谈谈我的论文选题。",
+        "What drew you to this area of study?": "什么吸引你进入这个研究领域?",
+        "Have you looked at the existing literature?": "你看过现有文献了吗?",
+        "I think a comparative approach would work well.": "我觉得比较研究的方法会很有效。",
+        "Let's schedule a follow-up meeting.": "我们安排一次后续会议吧。"
+      },
+      "en": {
+        "I wanted to talk about my thesis topic.": "I wanted to talk about my thesis topic.",
+        "What drew you to this area of study?": "What drew you to this area of study?",
+        "Have you looked at the existing literature?": "Have you looked at the existing literature?",
+        "I think a comparative approach would work well.": "I think a comparative approach would work well.",
+        "Let's schedule a follow-up meeting.": "Let's schedule a follow-up meeting."
+      },
+      "ja": {
+        "I wanted to talk about my thesis topic.": "論文のテーマについて話し合いたかった。",
+        "What drew you to this area of study?": "なぜこの研究領域に興味を持ったのですか?",
+        "Have you looked at the existing literature?": "既存の文献は見ましたか?",
+        "I think a comparative approach would work well.": "比較研究のアプローチが効果的だと思います。",
+        "Let's schedule a follow-up meeting.": "フォローアップの会議をスケジュールしましょう。"
+      },
+      "ko": {
+        "I wanted to talk about my thesis topic.": "논문 주제에 대해 이야기하고 싶었어요.",
+        "What drew you to this area of study?": "이 연구 분야에 끌린 이유가 뭔가요?",
+        "Have you looked at the existing literature?": "기존 문헌을 살펴봤나요?",
+        "I think a comparative approach would work well.": "비교 연구 접근법이 잘 맞을 것 같아요.",
+        "Let's schedule a follow-up meeting.": "후속 미팅을 잡아요."
+      },
+      "zh-Hant": {
+        "I wanted to talk about my thesis topic.": "我想談談我的論文選題。",
+        "What drew you to this area of study?": "什麼吸引你進入這個研究領域?",
+        "Have you looked at the existing literature?": "你看過現有文獻了嗎?",
+        "I think a comparative approach would work well.": "我覺得比較研究的方法會很有效。",
+        "Let's schedule a follow-up meeting.": "我們安排一次後續會議吧。"
+      }
+    },
+    "recommended_char_id": "66666666-6666-6666-6666-666666666666",
+    "available_char_ids": ["66666666-6666-6666-6666-666666666666"],
+    "min_participants": 1,
+    "max_participants": 1,
+    "estimated_minutes": 20
+  }
+]

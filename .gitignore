@@ -12,6 +12,9 @@ venv/
 
 # 数据库
 *.db
+*.db-shm
+*.db-wal
+*.d/
 *.sqlite
 *.sqlite3
 
