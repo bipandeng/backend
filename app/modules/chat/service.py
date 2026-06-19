@@ -88,15 +88,17 @@ class ChatService:
         except (ValueError, TypeError):
             conv_uuid = None
 
+        character_uuid_ids = [_UUID(str(cid)) for cid in character_ids if cid]
+
         if conv_uuid:
             conv = await self.chat_repo.get_conversation(conv_uuid, user_id)
             if not conv:
                 conv = await self.chat_repo.create_conversation(
-                    user_id, scene.id, characters[0].id
+                    user_id, scene.id, characters[0].id, character_ids=character_uuid_ids
                 )
         else:
             conv = await self.chat_repo.create_conversation(
-                user_id, scene.id, characters[0].id
+                user_id, scene.id, characters[0].id, character_ids=character_uuid_ids
             )
 
         history_msgs = await self.chat_repo.list_messages(conv.id)

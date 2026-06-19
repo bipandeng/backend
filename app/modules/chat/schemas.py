@@ -25,6 +25,7 @@ class ConversationSummary(BaseModel):
     id: UUID
     scene_id: UUID
     character_id: UUID
+    character_ids: list[str] = Field(default_factory=list)
     mode: str
     started_at: datetime
     updated_at: datetime

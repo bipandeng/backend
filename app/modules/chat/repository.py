@@ -21,12 +21,14 @@ class ChatRepository:
         user_id: UUID,
         scene_id: UUID,
         character_id: UUID,
+        character_ids: list[UUID] | None = None,
     ) -> Conversation:
         """创建新对话 + 默认 1v1 参与者。"""
         conv = Conversation(
             user_id=user_id,
             scene_id=scene_id,
             character_id=character_id,
+            character_ids=character_ids or [character_id],
         )
         self.session.add(conv)
         await self.session.flush()
