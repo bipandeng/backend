@@ -4,7 +4,7 @@ import re
 from datetime import datetime
 from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator, model_validator
 
 from app.core.datetime_utils import datetime_to_utc_iso
 
@@ -78,8 +78,25 @@ class UserSceneResponse(UserSceneBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
+    objectives: list[str] = Field(min_length=1, max_length=10)
     created_at: datetime
     updated_at: datetime
+
+    @model_validator(mode="before")
+    @classmethod
+    def _adapt_orm_to_response(cls, data):
+        """将 ORM 模型的 objectives_json -> objectives, UUID -> str id。"""
+        if hasattr(data, "objectives_json"):
+            # ORM 对象 → dict
+            return {
+                "id": str(data.id),
+                "title": data.title,
+                "summary": data.summary,
+                "objectives": data.objectives_json,
+                "created_at": data.created_at,
+                "updated_at": data.updated_at,
+            }
+        return data
 
     @field_serializer("created_at", "updated_at")
     def _serialize_dt(self, dt: datetime) -> str:
