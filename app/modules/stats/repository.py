@@ -38,11 +38,8 @@ class StatsRepository:
     ) -> int:
         """时间范围内累计时长(分钟,(updated_at - started_at) / 60)。"""
         # SQLite: unixepoch() 返回秒数; PG: extract(epoch from ...)
-        duration_expr = func.cast(
-            (func.unixepoch(Conversation.updated_at) - func.unixepoch(Conversation.started_at)),
-            0,
-        )
-        secs = func.coalesce(func.sum(duration_expr), 0)
+        duration_secs = func.unixepoch(Conversation.updated_at) - func.unixepoch(Conversation.started_at)
+        secs = func.coalesce(func.sum(duration_secs), 0)
         result = await self.session.execute(
             select(secs).where(
                 Conversation.user_id == user_id,

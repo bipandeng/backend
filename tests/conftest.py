@@ -60,3 +60,59 @@ def client() -> TestClient:
 def current_user_id() -> uuid.UUID:
     """提供一个固定的测试用户 UUID。"""
     return uuid.uuid4()
+
+
+@pytest_asyncio.fixture
+async def stats_user(db_session: AsyncSession) -> uuid.UUID:
+    """创建一个测试用户并返回 user_id。"""
+    from app.modules.user.models import User
+
+    user_id = uuid.uuid4()
+    user = User(
+        id=user_id,
+        email=f"test-{user_id}@example.com",
+        password_hash="dummy_hash",
+        display_name="Test User",
+    )
+    db_session.add(user)
+    await db_session.commit()
+    return user_id
+
+
+@pytest_asyncio.fixture
+async def populated_user(db_session: AsyncSession, stats_user: uuid.UUID) -> uuid.UUID:
+    """创建有对话 + 生词的测试用户。"""
+    from datetime import timedelta
+
+    from app.core.datetime_utils import now_naive
+    from app.modules.chat.models import Conversation
+    from app.modules.stats.models import UserLearnedWord
+
+    # 5 条对话(最近 5 天)
+    for i in range(5):
+        started = now_naive() - timedelta(days=i, minutes=10)
+        conv = Conversation(
+            user_id=stats_user,
+            scene_id=uuid.uuid4(),
+            character_id=uuid.uuid4(),
+            started_at=started,
+            updated_at=started + timedelta(minutes=10),
+        )
+        db_session.add(conv)
+
+    # 3 个生词
+    for w in ["hello", "world", "test"]:
+        lw = UserLearnedWord(user_id=stats_user, word=w)
+        db_session.add(lw)
+
+    await db_session.commit()
+    return stats_user
+
+
+@pytest.fixture
+def auth_headers(stats_user: uuid.UUID) -> dict[str, str]:
+    """生成 JWT → Authorization header。"""
+    from app.core.security import create_access_token
+
+    token = create_access_token(stats_user)
+    return {"Authorization": f"Bearer {token}"}
