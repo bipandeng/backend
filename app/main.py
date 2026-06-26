@@ -9,6 +9,15 @@ from loguru import logger
 
 from app.config import settings
 from app.database import create_db_and_tables
+
+# 导入所有模型以确保 SQLModel.metadata 注册完整
+from app.modules.user.models import User, RefreshToken, LearnedWord  # noqa: F401
+from app.modules.content.models import Character, Scene  # noqa: F401
+from app.modules.chat.models import Conversation, Message, ConversationParticipant  # noqa: F401
+from app.modules.user_content.models import UserScene, UserCharacter  # noqa: F401
+from app.modules.account.models import UserFavoriteCharacter, UserFavoriteScene, UserSceneDownload  # noqa: F401
+from app.modules.social.models import FriendRequest, Friendship  # noqa: F401
+
 from app.modules.account.routes import router as account_router
 from app.modules.chat.routes import router as chat_router
 from app.modules.content.routes import router as content_router

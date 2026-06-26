@@ -76,19 +76,19 @@ async def list_friend_requests(
 
 
 @router.post(
-    "/friends/requests/{user_id}",
+    "/friends/requests/{target_user_id}",
     response_model=FriendRequestResponse,
     status_code=status.HTTP_201_CREATED,
 )
 async def send_friend_request(
-    user_id: UUID,
+    target_user_id: UUID,
     data: FriendRequestCreate,
     from_user_id: Annotated[UUID, Depends(current_user_id)],
     session: AsyncSession = Depends(get_session),
 ) -> FriendRequestResponse:
     """发送好友请求。"""
     service = FriendRequestService(session)
-    return await service.send_request(from_user_id, user_id, data)
+    return await service.send_request(from_user_id, target_user_id, data)
 
 
 @router.post(
@@ -138,18 +138,7 @@ async def cancel_friend_request(
 users_router = APIRouter(prefix="/api/v1/users", tags=["users"])
 
 
-@users_router.get("/{user_id}", response_model=UserProfilePublicResponse)
-async def get_public_profile(
-    user_id: UUID,
-    viewer_id: Annotated[UUID, Depends(current_user_id)],
-    session: AsyncSession = Depends(get_session),
-) -> UserProfilePublicResponse:
-    """获取用户公开主页。"""
-    service = UserProfileService(session)
-    return await service.get_public_profile(viewer_id, user_id)
-
-
-@users_router.get("", response_model=UserSearchListResponse)
+@users_router.get("/search", response_model=UserSearchListResponse)
 async def search_users(
     viewer_id: Annotated[UUID, Depends(current_user_id)],
     q: str = Query(..., min_length=2),
@@ -159,3 +148,14 @@ async def search_users(
     """搜索用户。"""
     service = UserProfileService(session)
     return await service.search_users(viewer_id, q, limit)
+
+
+@users_router.get("/{user_id}", response_model=UserProfilePublicResponse)
+async def get_public_profile(
+    user_id: UUID,
+    viewer_id: Annotated[UUID, Depends(current_user_id)],
+    session: AsyncSession = Depends(get_session),
+) -> UserProfilePublicResponse:
+    """获取用户公开主页。"""
+    service = UserProfileService(session)
+    return await service.get_public_profile(viewer_id, user_id)

@@ -10,8 +10,28 @@ from app.core.security import create_access_token
 
 @pytest.fixture
 def auth_client(client: TestClient):
+    """创建测试用户并返回认证客户端。"""
     user_id = uuid.uuid4()
     token = create_access_token(user_id)
+
+    # 创建用户（通过直接数据库操作）
+    from app.database import async_session_factory
+    from app.modules.user.models import User
+    import asyncio
+
+    async def create_user():
+        async with async_session_factory() as session:
+            user = User(
+                id=user_id,
+                email=f"test-{user_id}@example.com",
+                display_name="Test User",
+                password_hash="dummy_hash",
+            )
+            session.add(user)
+            await session.commit()
+
+    asyncio.run(create_user())
+
     client.headers["Authorization"] = f"Bearer {token}"
     return client
 

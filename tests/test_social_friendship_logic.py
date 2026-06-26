@@ -58,7 +58,7 @@ async def test_send_request_nonexistent_user(db_session, test_user):
     service = FriendRequestService(db_session)
     from app.modules.social.schemas import FriendRequestCreate
 
-    with pytest.raises(NotFoundError, match="目标用户不存在"):
+    with pytest.raises(NotFoundError, match="用户不存在"):
         await service.send_request(
             test_user.id,
             uuid.uuid4(),

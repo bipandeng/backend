@@ -76,12 +76,15 @@ Cross-cutting utilities live in `app/core/`:
 
 | Module | Routes | Purpose |
 |---|---|---|
-| `user/` | `/api/v1/auth/*` + `/api/v1/me/*` | Email/Apple auth, profile CRUD, learned-words tracker, account soft-delete |
+| `user/` | `/api/v1/auth/*` + `/api/v1/me/learned-words` | Email/Apple auth, profile CRUD, learned-words tracker |
 | `chat/` | `/api/v1/chat/*` | Conversation CRUD + SSE streaming send |
 | `ai/` | (internal) | DeepSeek client (lazy-init) + `AIService` (sync & stream) + `StreamChunk` SSE model |
 | `content/` | `/api/v1/characters/*` + `/api/v1/scenes/*` | Pre-seeded characters & scenes (5-language JSON fields) |
 | `dictionary/` | `/api/v1/dictionary/lookup/{word}` | Free Dictionary API → Redis cache (7d TTL), public endpoint |
-| `stats/` | (model only) | `UserStats` + `DailyGoal` tables for future use |
+| `stats/` | `/api/v1/me/preferences/*` + `/api/v1/me/stats/*` | User preferences, daily goals, stats aggregation, recommendations |
+| `user_content/` | `/api/v1/me/scenes/*` + `/api/v1/me/characters/*` | User-created scenes and characters CRUD |
+| `account/` | `/api/v1/me/*` (qrcode, level, reminder, favorites, downloads, delete) | Phase 3: QR code, level calc, reminder settings, favorites, downloads, account deletion |
+| `social/` | `/api/v1/me/friends/*` + `/api/v1/users/*` | Phase 4: Friend requests, friendships, user search, public profiles |
 
 ### Key conventions
 

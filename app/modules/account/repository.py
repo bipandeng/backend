@@ -191,20 +191,93 @@ class AccountDeletionRepository:
         self.session = session
 
     async def purge_user_data(self, user_id: UUID) -> None:
-        """删除用户所有关联数据（在软删除 user 前调用）。"""
-        # 删除收藏
+        """删除用户所有关联数据（在软删除 user 前调用）。
+
+        SQLite 不开启 PRAGMA foreign_keys=ON,所以 FK CASCADE 在 DB 层无效,
+        必须显式删除所有依赖行。
+        """
+        from app.modules.chat.models import Conversation, Message, ConversationParticipant
+        from app.modules.social.models import FriendRequest, Friendship
+        from app.modules.stats.models import UserPreference, UserLearnedWord
+        from app.modules.user_content.models import UserCharacter, UserScene
+        from app.modules.user.models import LearnedWord, RefreshToken
+
+        # 1. 删除 messages（通过 conversation_id 关联）
+        await self.session.execute(
+            delete(Message).where(
+                Message.conversation_id.in_(
+                    select(Conversation.id).where(Conversation.user_id == user_id)
+                )
+            )
+        )
+
+        # 2. 删除 conversation_participants
+        await self.session.execute(
+            delete(ConversationParticipant).where(
+                ConversationParticipant.conversation_id.in_(
+                    select(Conversation.id).where(Conversation.user_id == user_id)
+                )
+            )
+        )
+
+        # 3. 删除 conversations
+        await self.session.execute(
+            delete(Conversation).where(Conversation.user_id == user_id)
+        )
+
+        # 4. 删除 learned_words（User 模型中的）
+        await self.session.execute(
+            delete(LearnedWord).where(LearnedWord.user_id == user_id)
+        )
+
+        # 5. 删除 user_learned_words（stats 模块中的）
+        await self.session.execute(
+            delete(UserLearnedWord).where(UserLearnedWord.user_id == user_id)
+        )
+
+        # 6. 删除 refresh_tokens
+        await self.session.execute(
+            delete(RefreshToken).where(RefreshToken.user_id == user_id)
+        )
+
+        # 7. 删除收藏
         await self.session.execute(
             delete(UserFavoriteCharacter).where(UserFavoriteCharacter.user_id == user_id)
         )
         await self.session.execute(
             delete(UserFavoriteScene).where(UserFavoriteScene.user_id == user_id)
         )
-        # 删除下载
+
+        # 8. 删除下载
         await self.session.execute(
             delete(UserSceneDownload).where(UserSceneDownload.user_id == user_id)
         )
-        # 注意：其他表的删除（conversations, messages, learned_words 等）
-        # 由 ORM 级联或 UserService.delete_account 处理
+
+        # 9. 删除用户自创内容
+        await self.session.execute(
+            delete(UserCharacter).where(UserCharacter.user_id == user_id)
+        )
+        await self.session.execute(
+            delete(UserScene).where(UserScene.user_id == user_id)
+        )
+
+        # 10. 删除 stats 相关
+        await self.session.execute(
+            delete(UserPreference).where(UserPreference.user_id == user_id)
+        )
+
+        # 11. 删除社交关系
+        await self.session.execute(
+            delete(FriendRequest).where(
+                (FriendRequest.from_user_id == user_id)
+                | (FriendRequest.to_user_id == user_id)
+            )
+        )
+        await self.session.execute(
+            delete(Friendship).where(
+                (Friendship.user_id == user_id) | (Friendship.friend_id == user_id)
+            )
+        )
 
 
 async def count_user_conversations(session: AsyncSession, user_id: UUID) -> int:
@@ -234,11 +307,10 @@ async def count_user_scenes_completed(session: AsyncSession, user_id: UUID) -> i
 
 
 async def get_user_total_minutes(session: AsyncSession, user_id: UUID) -> int:
-    """获取用户总学习时长（分钟）。"""
-    from app.modules.stats.models import UserStats
+    """获取用户总学习时长（分钟）。
 
-    result = await session.execute(
-        select(UserStats.total_minutes_spent).where(UserStats.user_id == user_id)
-    )
-    minutes = result.scalar_one_or_none()
-    return minutes or 0
+    注意：当前 stats 模型不跟踪总学习时长，暂时返回 0。
+    未来可以从对话时长计算或添加新的统计字段。
+    """
+    # TODO: 未来可以从 conversations 表的 updated_at - started_at 计算总时长
+    return 0
